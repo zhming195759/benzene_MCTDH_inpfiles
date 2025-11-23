@@ -1,0 +1,148 @@
+# /home/zhangming/benzene/XBC_WpDyn/C6H6_iniXy.inp
+                ### ------- INPUT FILE ------- ###
+
+RUN-SECTION
+propagation
+tfinal= 2000.0d0	  # Integration is stoped at t=tfinal.
+tout=    1.0d0	  # Output is written at tout intervals.
+tpsi=    1.0d0	  # Wavefunction is written at tpsi intervals.
+name =  C6H6_iniXy_auto	  # Name of output directory.
+usepthreads = 20
+psi
+auto
+gridpop
+end-run-section
+OPERATOR-SECTION
+opname = C6H6_XBC    # Name of operator to be used.
+end-operator-section
+SBASIS-SECTION
+multi-set
+    v2,veff     =   23, 21, 21, 21, 15   # Define number of single-particle functions
+    v16x,v16y     =   29, 27, 26, 24, 19
+    v18x,v18y     =   27, 26, 26, 24, 19
+    v19x,v19y     =   17, 17, 17, 17, 15
+end-sbasis-section
+primitive-basis-section
+el      el     5
+  v2      HO    17     0    0.1257,ev 216.47879952267303
+  veff    HO    11     0    0.0954,ev 285.23476029127556
+ v16x      HO    18    0    0.2055,ev 132.415499270073
+ v16y      HO    18    0    0.2055,ev 132.415499270073
+ v18x      HO    28    0    0.0757,ev 359.4634755614267
+ v18y      HO    28    0    0.0757,ev 359.4634755614267
+ v19x      HO    23    0    0.1091,ev 249.41701312362687
+ v19y      HO    23    0    0.1091,ev 249.41701312362687
+end-primitive-basis-section
+INTEGRATOR-SECTION
+CMF/var =  0.1, 1.0d-5            # Initial step size, accuracy.
+BS/spf  =   8 , 1.0d-6 , 0.25d0   # Order, accuracy, initial step.
+SIL/A   =  12 , 3.0d-6            # Order, accuracy.
+end-integrator-section
+INIT_WF-SECTION
+build              # Create a new wavefunction.
+init_state = 2
+v2   HO 0 0 0.1257,ev 216.47879952267303
+veff HO 0 0 0.0954,ev 285.23476029127556
+v16x HO 0 0 0.2055,ev 132.415499270073
+v16y HO 0 0 0.2055,ev 132.415499270073
+v18x HO 0 0 0.0757,ev 359.4634755614267
+v18y HO 0 0 0.0757,ev 359.4634755614267
+v19x HO 0 0 0.1091,ev 249.41701312362687
+v19y HO 0 0 0.1091,ev 249.41701312362687
+end-build
+end-init_wf-section
+end-input
+
+ -mnd 
+
+#******************************************************************************#
+                ### ------ OPERATOR FILE ------ ###
+
+OP_DEFINE-SECTION
+title
+C6H6_XBC
+end-title
+end-op_define-section
+PARAMETER-SECTION
+E__X = 9.27,ev
+E__B = 12.15,ev
+E__C = 12.61,ev
+E__D = 14.43,ev
+E__E = 14.88,ev
+kappa_X_2 = 0.0467,ev
+kappa_B_2 = 0.0467,ev
+kappa_C_2 = 0.2151,ev
+kappa_X_16 = 0.1643,ev
+kappa_X_18 = 0.0744,ev
+kappa_B_16 = 0.3276,ev
+kappa_B_18 = 0.1163,ev
+lambda_XB_eff = 0.1498,ev
+lambda_BC_19 = 0.2448,ev
+lambda_BC_20 = 0.0793,ev
+omega_2 = 0.1257,ev
+omega_eff = 0.0954,ev
+omega_16 = 0.2055,ev
+omega_18 = 0.0757,ev
+omega_19 = 0.1091,ev
+mass_v2 = 216.47879952267303
+mass_veff = 285.23476029127556
+mass_v16x = 132.415499270073
+mass_v16y = 132.415499270073
+mass_v18x = 359.4634755614267
+mass_v18y = 359.4634755614267
+mass_v19x = 249.41701312362687
+mass_v19y = 249.41701312362687
+end-parameter-section
+HAMILTONIAN-SECTION
+------------------------------------------------------------------
+modes | v2 | veff | v16x | v16y | v18x | v18y | v19x | v19y | el
+------------------------------------------------------------------
+1.0 |1 KE
+1.0 |2 KE
+1.0 |3 KE
+1.0 |4 KE
+1.0 |5 KE
+1.0 |6 KE
+1.0 |7 KE
+1.0 |8 KE
+omega_2/2.0 |1 q^2
+omega_eff/2.0 |2 q^2
+omega_16/2.0 |3 q^2
+omega_16/2.0 |4 q^2
+omega_18/2.0 |5 q^2
+omega_18/2.0 |6 q^2
+omega_19/2.0 |7 q^2
+omega_19/2.0 |8 q^2
+E__X |9 S1&1
+kappa_X_2 |1 q |9 S1&1
+kappa_X_16 |3 q |9 S1&1
+kappa_X_18 |5 q |9 S1&1
+kappa_X_16 |4 q |9 S1&2
+kappa_X_18 |6 q |9 S1&2
+E__X |9 S2&2
+kappa_X_2 |1 q |9 S2&2
+-kappa_X_16 |3 q |9 S2&2
+-kappa_X_18 |5 q |9 S2&2
+E__B |9 S3&3
+kappa_B_2 |1 q |9 S3&3
+kappa_B_16 |3 q |9 S3&3
+kappa_B_18 |5 q |9 S3&3
+kappa_B_16 |4 q |9 S3&4
+kappa_B_18 |6 q |9 S3&4
+E__B |9 S4&4
+kappa_B_2 |1 q |9 S4&4
+-kappa_B_16 |3 q |9 S4&4
+-kappa_B_18 |5 q |9 S4&4
+E__C |9 S5&5
+kappa_C_2 |1 q |9 S5&5
+lambda_XB_eff|2 q|9 S1&4
+-lambda_XB_eff|2 q|9 S2&3
+lambda_BC_19|8 q|9 S3&5
+lambda_BC_19|7 q|9 S4&5
+-------------------------------------------------------------------
+end-hamiltonian-section
+labels-section
+end-labels-section
+end-operator
+
+#******************************************************************************#
